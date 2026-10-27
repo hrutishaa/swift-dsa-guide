@@ -1,5 +1,6 @@
 # Data Structures & Algorithms in Swift
 
+[![CI](https://github.com/hrutishaa/swift-dsa-guide/actions/workflows/swift.yml/badge.svg)](https://github.com/hrutishaa/swift-dsa-guide/actions/workflows/swift.yml)
 ![Swift 5.7+](https://img.shields.io/badge/Swift-5.7%2B-orange)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-lightgrey)
 
@@ -7,7 +8,7 @@ A from-scratch study guide with a 12-week plan, plus a tested Swift package that
 
 - **Guide:** [`DSA-in-Swift-Guide.pdf`](DSA-in-Swift-Guide.pdf), 13 chapters with plain-English explanations, diagrams, and practice problems.
 - **Code:** [`Sources/DSA`](Sources/DSA), generic implementations with no dependencies.
-- **Tests:** [`Tests/DSATests`](Tests/DSATests), 15 XCTest cases covering every structure and algorithm.
+- **Tests:** [`Tests/DSATests`](Tests/DSATests), 15 XCTest cases covering every structure and algorithm, run in CI on Linux (Swift 5.9, 5.10, 6.0) and macOS for every push and pull request.
 
 ## What's implemented
 

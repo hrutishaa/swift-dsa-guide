@@ -11,7 +11,7 @@ A from-scratch study guide with a 12-week plan, plus a tested Swift package that
 
 - **Guide:** [`DSA-in-Swift-Guide.pdf`](DSA-in-Swift-Guide.pdf), 13 chapters with plain-English explanations, diagrams, and practice problems.
 - **Code:** [`Sources/DSA`](Sources/DSA), generic implementations with no dependencies.
-- **Tests:** [`Tests/DSATests`](Tests/DSATests), 39 XCTest cases covering every structure and algorithm, run in CI on Linux (Swift 5.9, 5.10, 6.0) and macOS for every push and pull request.
+- **Tests:** [`Tests/DSATests`](Tests/DSATests), 40 XCTest cases covering every structure and algorithm, run in CI on Linux (Swift 5.9, 5.10, 6.0) and macOS for every push and pull request.
 - **Demo:** [`docs/`](docs), a self-contained static site deployed to GitHub Pages.
 
 ## What's implemented

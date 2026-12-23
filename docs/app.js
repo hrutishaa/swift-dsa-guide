@@ -49,12 +49,17 @@
       }
     },
     contains(value) {
+      return this.search(value).found;
+    },
+    search(value) {
       let current = this.root;
+      let last = null;
       while (current) {
-        if (value === current.value) return current;
+        last = current;
+        if (value === current.value) return { found: current, last: current };
         current = value < current.value ? current.left : current.right;
       }
-      return null;
+      return { found: null, last: last };
     },
     minNode(node) {
       let current = node;
@@ -122,6 +127,13 @@
 
   let bstTimer = null;
 
+  function stopBSTWalk() {
+    if (bstTimer) {
+      clearInterval(bstTimer);
+      bstTimer = null;
+    }
+  }
+
   function bstReadValue() {
     const raw = $("bst-input").value.trim();
     if (raw === "") return null;
@@ -186,6 +198,8 @@
   }
 
   $("bst-insert").addEventListener("click", () => {
+    stopBSTWalk();
+    $("bst-walk").hidden = true;
     const value = bstReadValue();
     if (value === null) return setBSTStatus("Enter an integer to insert.");
     const inserted = bst.insert(value);
@@ -194,22 +208,33 @@
   });
 
   $("bst-delete").addEventListener("click", () => {
+    stopBSTWalk();
+    $("bst-walk").hidden = true;
     const value = bstReadValue();
     if (value === null) return setBSTStatus("Enter an integer to delete.");
+    const search = bst.search(value);
     const removed = bst.remove(value);
-    renderBST(removed ? null : { value: value, cls: "is-miss" });
+    renderBST(removed || !search.last ? null : { value: search.last.value, cls: "is-miss" });
     setBSTStatus(removed ? "Deleted " + value + "." : value + " is not in the tree.");
   });
 
   $("bst-search").addEventListener("click", () => {
+    stopBSTWalk();
+    $("bst-walk").hidden = true;
     const value = bstReadValue();
     if (value === null) return setBSTStatus("Enter an integer to search.");
-    const found = bst.contains(value);
-    renderBST({ value: value, cls: found ? "is-found" : "is-miss" });
-    setBSTStatus(found ? "Found " + value + "." : value + " is not in the tree.");
+    const search = bst.search(value);
+    if (search.found) {
+      renderBST({ value: value, cls: "is-found" });
+      setBSTStatus("Found " + value + ".");
+    } else {
+      renderBST(search.last ? { value: search.last.value, cls: "is-miss" } : null);
+      setBSTStatus(value + " is not in the tree.");
+    }
   });
 
   $("bst-clear").addEventListener("click", () => {
+    stopBSTWalk();
     bst.clear();
     $("bst-walk").hidden = true;
     renderBST();
@@ -222,6 +247,7 @@
 
   document.querySelectorAll("[data-preset]").forEach((button) => {
     button.addEventListener("click", () => {
+      stopBSTWalk();
       const kind = button.dataset.preset;
       if (kind === "balanced") bst.load([8, 3, 10, 1, 6, 14, 4, 7, 13]);
       if (kind === "skewed") bst.load([1, 2, 3, 4, 5, 6, 7]);
@@ -267,7 +293,7 @@
       };
       setBSTStatus("Walking the tree in " + names[button.dataset.walk] + " order.");
       tick();
-      bstTimer = setInterval(tick, 550);
+      if (i < nodes.length) bstTimer = setInterval(tick, 550);
     });
   });
 

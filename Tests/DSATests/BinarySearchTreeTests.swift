@@ -148,6 +148,23 @@ final class BinarySearchTreeTests: XCTestCase {
         XCTAssertTrue(copy.isValidBST)
     }
 
+    func testDeepSkewedTreeWalksWithoutRecursion() {
+        let tree = BinarySearchTree(1...2_000)
+        XCTAssertEqual(tree.count, 2_000)
+        XCTAssertEqual(tree.height, 1_999)
+        XCTAssertEqual(tree.inOrder().count, 2_000)
+        XCTAssertEqual(tree.preOrder().first, 1)
+        XCTAssertEqual(tree.postOrder().last, 1)
+        XCTAssertTrue(tree.isValidBST)
+        var copy = tree
+        copy.insert(2_001)
+        XCTAssertEqual(tree.count, 2_000)
+        XCTAssertTrue(copy.remove(1))
+        XCTAssertEqual(copy.min, 2)
+        XCTAssertTrue(copy.isValidBST)
+        XCTAssertTrue(tree.contains(1))
+    }
+
     func testWorksWithStrings() {
         var tree = BinarySearchTree(["swift", "apple", "tree"])
         XCTAssertEqual(tree.inOrder(), ["apple", "swift", "tree"])

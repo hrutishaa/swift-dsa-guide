@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swift DSA Guide — Live Demo</title>
+  <meta name="description" content="Interactive visualizers for the Swift Data Structures and Algorithms study guide: binary search trees, tries, graphs, a 12-week tracker, and a Big-O cheat sheet.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d3e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23f4efe6' font-family='Georgia,serif'%3EΣ%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <p class="eyebrow">Swift 5.7+ · zero dependencies</p>
+        <h1>Data Structures &amp; Algorithms</h1>
+        <p class="lede">A live companion to the Swift study guide. Insert values, watch traversals, compare BFS with Dijkstra, and track the 12-week plan.</p>
+      </div>
+      <nav class="tabs" aria-label="Demo sections">
+        <button type="button" class="tab is-active" data-tab="bst">BST</button>
+        <button type="button" class="tab" data-tab="trie">Trie</button>
+        <button type="button" class="tab" data-tab="graph">Graph</button>
+        <button type="button" class="tab" data-tab="study">Study</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="panel-bst" class="panel is-active" aria-labelledby="bst-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="bst-heading">Binary search tree</h2>
+          <p>Left descendants are smaller, right descendants are larger. Duplicate inserts are ignored.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>Count</dt><dd id="bst-count">0</dd></div>
+          <div><dt>Height</dt><dd id="bst-height">-1</dd></div>
+          <div><dt>Min</dt><dd id="bst-min">—</dd></div>
+          <div><dt>Max</dt><dd id="bst-max">—</dd></div>
+        </dl>
+      </div>
+
+      <div class="toolbar">
+        <label class="field">
+          <span>Value</span>
+          <input id="bst-input" type="number" inputmode="numeric" placeholder="e.g. 42" step="1">
+        </label>
+        <button type="button" id="bst-insert">Insert</button>
+        <button type="button" id="bst-delete" class="secondary">Delete</button>
+        <button type="button" id="bst-search" class="secondary">Search</button>
+        <button type="button" id="bst-clear" class="ghost">Clear</button>
+      </div>
+
+      <div class="toolbar">
+        <span class="toolbar-label">Presets</span>
+        <button type="button" class="chip" data-preset="balanced">Balanced</button>
+        <button type="button" class="chip" data-preset="skewed">Skewed</button>
+        <button type="button" class="chip" data-preset="random">Random</button>
+      </div>
+
+      <div class="toolbar">
+        <span class="toolbar-label">Traverse</span>
+        <button type="button" class="chip" data-walk="in">In-Order</button>
+        <button type="button" class="chip" data-walk="pre">Pre-Order</button>
+        <button type="button" class="chip" data-walk="post">Post-Order</button>
+        <button type="button" class="chip" data-walk="level">Level-Order</button>
+      </div>
+
+      <p id="bst-status" class="status" role="status">Load a preset or insert a number to begin.</p>
+      <p id="bst-walk" class="walk-log" hidden></p>
+      <div class="canvas-card">
+        <svg id="bst-svg" viewBox="0 0 800 360" role="img" aria-label="Binary search tree diagram"></svg>
+      </div>
+    </section>
+
+    <section id="panel-trie" class="panel" aria-labelledby="trie-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="trie-heading">Trie autocomplete</h2>
+          <p>Each edge is one character. Prefix search walks that path, then lists every word below it in sorted order.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>Words</dt><dd id="trie-count">0</dd></div>
+        </dl>
+      </div>
+
+      <div class="toolbar">
+        <label class="field grow">
+          <span>Word</span>
+          <input id="trie-word" type="text" maxlength="16" placeholder="insert or remove a word" autocomplete="off">
+        </label>
+        <button type="button" id="trie-insert">Insert</button>
+        <button type="button" id="trie-remove" class="secondary">Remove</button>
+        <button type="button" id="trie-sample" class="ghost">Load sample</button>
+      </div>
+
+      <div class="toolbar">
+        <label class="field grow">
+          <span>Prefix</span>
+          <input id="trie-prefix" type="text" maxlength="16" placeholder="type a prefix to search" autocomplete="off">
+        </label>
+      </div>
+
+      <p id="trie-status" class="status" role="status">Sample dictionary loaded. Type a prefix to autocomplete.</p>
+      <div class="split">
+        <div class="canvas-card">
+          <svg id="trie-svg" viewBox="0 0 800 420" role="img" aria-label="Trie diagram"></svg>
+        </div>
+        <aside class="suggest-card">
+          <h3>Suggestions</h3>
+          <ol id="trie-suggestions"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-graph" class="panel" aria-labelledby="graph-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="graph-heading">BFS vs Dijkstra</h2>
+          <p>Click a node to set the start, then the target. BFS minimizes hops; Dijkstra minimizes total weight. This map is built so the two answers can disagree.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span class="toolbar-label">Start</span>
+        <strong id="graph-start">S</strong>
+        <span class="toolbar-label">Target</span>
+        <strong id="graph-target">T</strong>
+        <button type="button" id="graph-run">Compare paths</button>
+        <button type="button" id="graph-reset" class="ghost">Reset selection</button>
+      </div>
+
+      <p id="graph-status" class="status" role="status">Select two vertices, then compare the cheapest hop path with the cheapest weighted path.</p>
+      <p class="legend"><span class="bfs">BFS hops</span><span class="dij">Dijkstra weight</span><span class="both">Shared edge</span></p>
+      <div class="split">
+        <div class="canvas-card">
+          <svg id="graph-svg" viewBox="0 0 800 420" role="img" aria-label="Weighted graph diagram"></svg>
+        </div>
+        <aside class="suggest-card">
+          <h3>Distance table</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Vertex</th><th>BFS hops</th><th>Dijkstra cost</th></tr>
+              </thead>
+              <tbody id="graph-table"></tbody>
+            </table>
+          </div>
+          <p id="graph-paths" class="path-copy"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-study" class="panel" aria-labelledby="study-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="study-heading">12-week study tracker</h2>
+          <p>Check off each week as you finish the chapter, the implementation, and the practice problems. Progress stays in this browser.</p>
+        </div>
+        <p class="progress-label"><span id="study-done">0</span> / 12 weeks</p>
+      </div>
+
+      <ol id="study-list" class="study-list"></ol>
+
+      <h2 class="subhead">Big-O cheat sheet</h2>
+      <p class="muted">Typical costs for the implementations in this repository. <em>h</em> is tree height, <em>k</em> is string length, <em>V</em> and <em>E</em> are vertices and edges.</p>
+      <div class="table-wrap card">
+        <table class="bigo">
+          <thead>
+            <tr><th>Structure / algorithm</th><th>Operation</th><th>Time</th><th>Space</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>LinkedList</td><td>push / append / popFirst</td><td>O(1)</td><td>O(n)</td></tr>
+            <tr><td>LinkedList</td><td>reverse</td><td>O(n)</td><td>O(1)</td></tr>
+            <tr><td>Stack</td><td>push / pop / peek</td><td>O(1) amortized</td><td>O(n)</td></tr>
+            <tr><td>Queue</td><td>enqueue / dequeue</td><td>O(1) amortized</td><td>O(n)</td></tr>
+            <tr><td>Heap</td><td>insert / pop</td><td>O(log n)</td><td>O(n)</td></tr>
+            <tr><td>Heap</td><td>heapify</td><td>O(n)</td><td>O(n)</td></tr>
+            <tr><td>BinarySearchTree</td><td>insert / contains / remove</td><td>O(h)</td><td>O(n)</td></tr>
+            <tr><td>BinarySearchTree</td><td>in-order / traversals</td><td>O(n)</td><td>O(n)</td></tr>
+            <tr><td>Trie</td><td>insert / contains / hasPrefix</td><td>O(k)</td><td>O(total characters)</td></tr>
+            <tr><td>Trie</td><td>words(withPrefix:)</td><td>O(k + matches)</td><td>O(matches)</td></tr>
+            <tr><td>Graph BFS / DFS</td><td>traversal</td><td>O(V + E)</td><td>O(V)</td></tr>
+            <tr><td>Graph Dijkstra</td><td>shortest paths</td><td>O((V + E) log V)</td><td>O(V)</td></tr>
+            <tr><td>Binary search</td><td>sorted array lookup</td><td>O(log n)</td><td>O(1)</td></tr>
+            <tr><td>Merge sort</td><td>stable sort</td><td>O(n log n)</td><td>O(n)</td></tr>
+            <tr><td>Quicksort</td><td>in-place sort</td><td>O(n log n) average</td><td>O(log n)</td></tr>
+            <tr><td>k-smallest</td><td>heap selection</td><td>O(n log k)</td><td>O(k)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Companion demo for <a href="https://github.com/hrutishaa/swift-dsa-guide">hrutishaa/swift-dsa-guide</a>. Works offline; no external libraries.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
